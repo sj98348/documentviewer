@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="NGMMFSM.Controls" constructor="documentviewer" version="0.0.19" display-name-key="documentviewer" description-key="documentviewer description" control-type="standard" >
+    <!--external-service-usage node declares whether this 3rd party PCF control is using external service or not, if yes, this control will be considered as premium and please also add the external domain it is using.
+    If it is not using any external service, please set the enabled="false" and DO NOT add any domain below. The "enabled" will be false by default.
+    Example1:
+      <external-service-usage enabled="true">
+        <domain>www.Microsoft.com</domain>
+      </external-service-usage>
+    Example2:
+      <external-service-usage enabled="false">
+      </external-service-usage>
+    -->
+    <external-service-usage enabled="false">
+      <!--UNCOMMENT TO ADD EXTERNAL DOMAINS
+      <domain></domain>
+      <domain></domain>
+      -->
+    </external-service-usage>
+    <property name="documentBase64" display-name-key="Document Base64" description-key="Base64 content for PDF/image, with or without data URL prefix" of-type="Multiple" usage="input" required="false" />
+    <property name="documentMimeType" display-name-key="Document Mime Type" description-key="Mime type such as application/pdf or image/png" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="documentFileName" display-name-key="Document File Name" description-key="Optional file name used to infer type" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="viewerMode" display-name-key="Viewer Mode" description-key="full, load, or document to hide specific button groups" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="showBase64Input" display-name-key="Show Base64 Input" description-key="Shows or hides base64 text area" of-type="TwoOptions" usage="input" required="false" />
+    <property name="documentBase64Output" display-name-key="Document Base64 Output" description-key="Current document base64 emitted by the control" of-type="Multiple" usage="output" required="false" />
+    <resources>
+      <code path="index.ts" order="1"/>
+      <css path="css/documentviewer.css" order="2" />
+    </resources>
+    <!-- UNCOMMENT TO ENABLE THE SPECIFIED API
+    <feature-usage>
+      <uses-feature name="Device.captureAudio" required="true" />
+      <uses-feature name="Device.captureImage" required="true" />
+      <uses-feature name="Device.captureVideo" required="true" />
+      <uses-feature name="Device.getBarcodeValue" required="true" />
+      <uses-feature name="Device.getCurrentPosition" required="true" />
+      <uses-feature name="Device.pickFile" required="true" />
+      <uses-feature name="Utility" required="true" />
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
+    -->
+  </control>
+</manifest>
